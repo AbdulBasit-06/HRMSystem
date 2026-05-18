@@ -1,3 +1,6 @@
+using HRM.Application.Interfaces.Repositories;
+using HRM.Infrastructure.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -7,6 +10,12 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+#region Repositories
+builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+#endregion
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
