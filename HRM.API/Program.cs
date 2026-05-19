@@ -1,5 +1,10 @@
 using HRM.Application.Interfaces.Repositories;
+using HRM.Infrastructure.Persistence;
 using HRM.Infrastructure.Repositories;
+using Microsoft.EntityFrameworkCore;
+
+using HRM.Application.Interfaces.Services;
+using HRM.Application.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,18 +14,48 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-var app = builder.Build();
-
-builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-
 #region Repositories
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 #endregion
 
-// Configure the HTTP request pipeline.
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
+
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+#region Services 
+builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+#endregion
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build();
+app.UseCors();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+}
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
