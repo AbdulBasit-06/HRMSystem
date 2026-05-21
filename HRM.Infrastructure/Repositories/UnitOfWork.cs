@@ -12,6 +12,7 @@ namespace HRM.Infrastructure.Repositories
         public IGenericRepository<Department> Departments { get; }
         public IGenericRepository<Designation> Designations { get; }
         public IGenericRepository<Attendance> Attendances { get; }
+        public IGenericRepository<Role> Roles { get; }
 
         public UnitOfWork(AppDbContext context)
         {
@@ -21,6 +22,7 @@ namespace HRM.Infrastructure.Repositories
             Departments = new GenericRepository<Department>(_context);
             Designations = new GenericRepository<Designation>(_context);
             Attendances = new GenericRepository<Attendance>(_context);
+            Roles = new GenericRepository<Role>(_context);
         }
 
         public async Task SaveAsync()

@@ -34,6 +34,16 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlServer(buil
 
 #region Services 
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+builder.Services.AddScoped<IDepartmentService, DepartmentService>();
+builder.Services.AddScoped<IDesignationService, DesignationService>();
+builder.Services.AddScoped<IRoleService, RoleService>();
+#endregion
+
+#region Repositories
+builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+builder.Services.AddScoped<IDesignationRepository, DesignationRepository>();
+builder.Services.AddScoped<IRoleRepository, RoleRepository>();
 #endregion
 
 builder.Services.AddEndpointsApiExplorer();

@@ -8,6 +8,7 @@ namespace HRM.Application.Interfaces.Repositories
         IGenericRepository<Department> Departments { get; }
         IGenericRepository<Designation> Designations { get; }
         IGenericRepository<Attendance> Attendances { get; }
+        IGenericRepository<Role> Roles { get; }
 
         Task SaveAsync();
     }

@@ -1,8 +1,5 @@
 ﻿namespace HRM.Application.DTOs
 {
-    // =========================
-    // SALARY (READ)
-    // =========================
     public class SalaryDto
     {
         public int SalaryId { get; set; }
@@ -19,9 +16,6 @@
         public DateTime CreatedAt { get; set; }
     }
 
-    // =========================
-    // CREATE SALARY
-    // =========================
     public class CreateSalaryDto
     {
         public int EmpId { get; set; }
@@ -32,9 +26,6 @@
         public int Year { get; set; }
     }
 
-    // =========================
-    // UPDATE SALARY
-    // =========================
     public class UpdateSalaryDto
     {
         public int SalaryId { get; set; }

@@ -1,8 +1,5 @@
 ﻿namespace HRM.Application.DTOs
 {
-    // =========================
-    // AUDIT LOG VIEW (READ)
-    // =========================
     public class AuditLogDto
     {
         public int LogId { get; set; }
@@ -24,9 +21,6 @@
         public DateTime CreatedAt { get; set; }
     }
 
-    // =========================
-    // CREATE AUDIT LOG (INPUT)
-    // =========================
     public class CreateAuditLogDto
     {
         public int? UserId { get; set; }

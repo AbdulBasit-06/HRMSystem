@@ -2,8 +2,8 @@
 
 namespace HRM.Application.Interfaces.Repositories
 {
-    public interface IEmployeeRepository
+    public interface IEmployeeRepository : IGenericRepository<Employee>
     {
-        Task<List<Employee>> GetAllWithDetailsAsync();
+        Task<IEnumerable<Employee>> GetAllWithDetailsAsync();
     }
 }
